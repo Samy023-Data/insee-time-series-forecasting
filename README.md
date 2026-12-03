@@ -1,0 +1,62 @@
+# Prévision de Séries Chronologiques — Indice de Chiffre d'Affaires INSEE (1999–2023)
+
+Analyse et prévision de la série économique mensuelle officielle **INSEE** (*Indice de chiffre d'affaires dans le secteur Information et Communication*, **289 mois** de janvier 1999 à janvier 2023), comparant décomposition saisonnière, lissage exponentiel de **Holt-Winters multiplicatif** et modélisation **Log-SARIMA**.
+
+---
+
+## 1. Démarche analytique
+
+```mermaid
+flowchart LR
+    DATA["Série mensuelle INSEE<br/>289 mois (1999–2023)"] --> DEC["Décomposition<br/>Tendance 2x12-MA +<br/>Saisonnalité multiplicative"]
+    DEC --> STAT["Stationnarité<br/>Test ADF + log(y)<br/>Différenciations (1, 12)"]
+    STAT --> BT["Backtesting strict<br/>Train : 265 mois<br/>Test : 24 derniers mois"]
+    BT --> MOD["Benchmark Modèles<br/>• Naïf saisonnier (t-12)<br/>• Holt Double<br/>• Holt-Winters Multiplicatif<br/>• Log-SARIMA(p,d,q)(P,D,Q,12)"]
+    MOD --> FC["Prévision 12 mois<br/>+ IC 95 % & Ljung-Box"]
+```
+
+---
+
+## 2. Résultats vérifiés du Backtesting (24 derniers mois)
+
+Exécutés sur `data/ca_information_communication.csv` via `python3 src/forecasting_local.py` :
+
+| Modèle | RMSE | MAE | MAPE |
+| :--- | :-: | :-: | :-: |
+| **Baseline naïve saisonnière (`t - 12`)** | 19.787 | 18.264 | 12.91 % |
+| **Lissage exponentiel double (Holt)** | 19.697 | 17.97 | 13.22 % |
+| **Holt-Winters Multiplicatif (m = 12)** | **8.453** | **6.966** | **4.77 %** |
+
+### Saisonnalité détectée
+La décomposition par moyenne mobile centrée `2x12-MA` confirme une **saisonnalité trimestrielle et annuelle marquée** avec des pics récurrents en **mars, juin, septembre** et un **pic annuel majeur en décembre** (coefficient multiplicatif ≈ `1.22`), ainsi qu'une amplitude croissante justifiant le schéma multiplicatif.
+
+---
+
+## 3. Structure du dépôt
+
+```text
+insee-time-series-forecasting/
+├── .github/workflows/ci.yml                  # CI GitHub Actions (tests & backtest auto)
+├── data/ca_information_communication.csv     # Série INSEE nettoyée (289 mois, ISO UTF-8)
+├── notebooks/insee_time_series_forecasting.ipynb # Notebook complet Colab-ready (ADF, ACF/PACF, SARIMA)
+├── src/
+│   ├── forecasting_local.py                  # Moteur autonome Python 3 (Holt-Winters + Backtest)
+│   └── train_sarima.py                       # Benchmark statsmodels (Holt-Winters vs Log-SARIMA)
+├── tests/test_forecasting.py                 # Tests unitaires (unittest)
+├── Makefile
+├── requirements.txt
+└── .gitignore
+```
+
+## 4. Exécution rapide
+
+```bash
+# Backtesting & prévision autonomes (0 dépendance externe)
+python3 src/forecasting_local.py
+python3 -m unittest discover -s tests -v
+
+# Benchmark complet statsmodels (SARIMA + Ljung-Box) & Notebook
+pip install -r requirements.txt
+python3 -m src.train_sarima
+jupyter notebook notebooks/insee_time_series_forecasting.ipynb
+```
