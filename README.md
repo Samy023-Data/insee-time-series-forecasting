@@ -1,5 +1,25 @@
 # Prévision de Séries Chronologiques — Indice de Chiffre d'Affaires INSEE (1999–2023)
 
+<!-- PORTFOLIO-HIGHLIGHTS:START -->
+[![CI](https://github.com/Samy023-Data/insee-time-series-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/Samy023-Data/insee-time-series-forecasting/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) ![statsmodels](https://img.shields.io/badge/statsmodels-SARIMA%20%2F%20Holt--Winters-1F77B4) ![Pytest](https://img.shields.io/badge/Tests-Pytest-0A9EDC?logo=pytest&logoColor=white)
+
+## Chiffres clés & Benchmark de prévision (hold-out 24 mois)
+
+| Indicateur / Modèle | Résultat mesuré |
+|---|---|
+| **Série officielle INSEE** | **289 observations mensuelles** (`1999-01` → `2023-01`) |
+| **Saisonnalité multiplicative** | Pic systématique en **décembre** (`×1,223`, +22,3 %) · Creux en **août** (`×0,924`, −7,6 %) |
+| **Holt-Winters Multiplicatif** *(horizon 24 mois)* | **RMSE = 14,56** · **MAE = 13,08** · **MAPE = 9,15 %** |
+| **Log-SARIMA(1,1,1)(1,1,1)[12]** *(horizon 24 mois)* | **RMSE = 13,39** · **MAE = 11,93** · **MAPE = 8,30 %** *(meilleur modèle, −8,0 % de RMSE)* |
+
+## Aperçu visuel (Décomposition & Prévisions 24 mois)
+
+![Décomposition multiplicative de la série INSEE](images/decomposition_insee.png)
+
+![Comparaison des prévisions Holt-Winters vs Log-SARIMA](images/forecast_comparison.png)
+<!-- PORTFOLIO-HIGHLIGHTS:END -->
+
+
 Analyse et prévision de la série économique mensuelle officielle **INSEE** (*Indice de chiffre d'affaires dans le secteur Information et Communication*, **289 mois** de janvier 1999 à janvier 2023), comparant décomposition saisonnière, lissage exponentiel de **Holt-Winters multiplicatif** et modélisation **Log-SARIMA**.
 
 ---
