@@ -16,7 +16,11 @@
 
 ![Décomposition multiplicative de la série INSEE](images/decomposition_insee.png)
 
+> **Ce que ce graphique prouve :** La série INSEE présente une tendance haussière marquée couplée à une saisonnalité dont l'amplitude croît avec le niveau de la série (modèle multiplicatif justifié). **Conclusion :** Le secteur *Information & Communication* enregistre un pic récurrent en **décembre (`×1,223`)** et un creux en **août (`×0,924`)**, rendant indispensable une transformation logarithmique et une différenciation saisonnière (`s = 12`).
+
 ![Comparaison des prévisions Holt-Winters vs Log-SARIMA](images/forecast_comparison.png)
+
+> **Ce que ce graphique prouve :** Évaluation hors-échantillon (*hold-out* sur les 24 derniers mois) de deux familles de modèles classiques de prévision. **Conclusion :** **Log-SARIMA(1,1,1)(1,1,1)[12]** surpasse Holt-Winters multiplicatif (**MAPE 8,30 %** vs 9,15 %, **RMSE 13,39** vs 14,56, soit **−8,0 % d'erreur**) tout en fournissant un intervalle de confiance à 95 % qui encadre bien les pics de fin d'année.
 <!-- PORTFOLIO-HIGHLIGHTS:END -->
 
 
